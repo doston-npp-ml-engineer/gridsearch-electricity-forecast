@@ -1,51 +1,39 @@
-# ⚡ Electricity Price Prediction — GridSearchCV bilan Hyperparameter Tuning
+# ⚡ Electricity Price Direction Prediction with GridSearchCV
 
-Ushbu loyiha Avstraliyaning New South Wales elektr bozori ma'lumotlari asosida, 
-elektr narxining **oshishi (UP)** yoki **tushishi (DOWN)**ni bashorat qiluvchi 
-RandomForest classifier modelini quradi va uni **GridSearchCV** yordamida sozlaydi.
+A RandomForest classifier that predicts whether the electricity price will go **UP** or **DOWN** in the New South Wales (Australia) electricity market, tuned with GridSearchCV.
 
 ## 📊 Dataset
 
-- **Manba:** [OpenML — electricity](https://www.openml.org/search?type=data&status=active&id=151)
-- **Hajmi:** 45,312 qator, 8 feature
-- **Target:** narx UP yoki DOWN (binary classification)
-- **Kontekst:** Avstraliyaning New South Wales elektr bozorida narxlar 
-  talab va taklifga qarab har 5 daqiqada belgilanadi
+- Source: [OpenML — electricity](https://www.openml.org/d/151)
+- Size: 45,312 rows, 8 features
+- Target: price UP or DOWN (binary classification)
+- Context: in the NSW market, prices are set every 5 minutes based on supply and demand
 
-## 🔧 Ishlatilgan texnologiyalar
+## 🔧 Methods
 
 - Python, scikit-learn, pandas
 - RandomForestClassifier
-- GridSearchCV (cv=5)
-- Streamlit (natijalarni vizuallashtirish uchun)
+- GridSearchCV (cv = 5)
+- Streamlit dashboard to show the results
 
-## 📈 Natijalar
+## 📈 Results
 
-| Model | Test Accuracy |
+| Model | Test accuracy |
 |---|---|
-| Baseline (default) | 0.9062 |
+| Baseline (default parameters) | 0.9062 |
 | Tuned (GridSearchCV) | 0.9064 |
 
-**Eng yaxshi parametrlar:** `n_estimators=200`, `max_depth=None`
+Best parameters: `n_estimators=200`, `max_depth=None`
 
-## 📁 Fayllar tuzilishi
+## 💡 Conclusion
 
-- `notebook.ipynb` — to'liq tahlil: dataset tayyorlash, baseline model, 
-  GridSearchCV, natijalarni solishtirish
-- `app.py` — Streamlit dashboard (natijalarni interaktiv ko'rsatish)
-- `best_model.pkl` — GridSearch topgan eng yaxshi model (saqlangan)
-- `requirements.txt` — kerakli kutubxonalar ro'yxati
+GridSearchCV did not improve accuracy in a meaningful way (0.9062 → 0.9064), because RandomForest's default settings already work well on this dataset. This shows that hyperparameter tuning does not always give a big improvement, and it is worth checking the baseline first.
 
-## 🚀 Ilovani ishga tushirish
+## 🚀 Getting started
 
-\`\`\`bash
+```bash
 pip install -r requirements.txt
 streamlit run app.py
-\`\`\`
+```
 
-## 📝 Xulosa
-
-GridSearchCV ushbu dataset uchun accuracy'ni sezilarli darajada oshirmadi 
-(0.9062 → 0.9064), chunki RandomForest'ning default sozlamalari allaqachon 
-bu dataset uchun yaxshi natija bergan edi. Bu — hyperparameter tuning har 
-doim katta yaxshilanish bermasligini ko'rsatuvchi misol.
+**Author:** Dostonbek Ashirov
